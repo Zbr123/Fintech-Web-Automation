@@ -1,0 +1,25 @@
+{
+  "name": "bluecoins-web-automation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BDD + POM end-to-end test automation framework for bluecoinsapp.com (CodeceptJS 4 + Playwright), built for CI on GoCD.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "codeceptjs run --features",
+    "test:headed": "cross-env HEADLESS=false codeceptjs run --features",
+    "test:last-failed": "codeceptjs run --features --last-failed",
+    "test:ci": "node scripts/ci-test.js",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "codeceptjs": "4.2.12",
+    "cross-env": "^10.1.0",
+    "dotenv": "18.0.10",
+    "eslint": "10.17.0",
+    "playwright": "1.66.1"
+  }
+}

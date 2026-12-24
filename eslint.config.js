@@ -1,0 +1,43 @@
+export default [
+  {
+    ignores: ['node_modules/**', 'output/**', '.scratch/**', 'pipeline/**'],
+  },
+  {
+    files: ['**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2024,
+      sourceType: 'module',
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        fetch: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        AbortSignal: 'readonly',
+        document: 'readonly',
+        window: 'readonly',
+        navigator: 'readonly',
+        localStorage: 'readonly',
+        getComputedStyle: 'readonly',
+        location: 'readonly',
+        inject: 'readonly',
+        Given: 'readonly',
+        When: 'readonly',
+        Then: 'readonly',
+        And: 'readonly',
+        DefineParameterType: 'readonly',
+      },
+    },
+    rules: {
+      'no-undef': 'error',
+      'no-unused-vars': ['error', { args: 'after-used', argsIgnorePattern: '^_', caughtErrors: 'none' }],
+      'no-var': 'error',
+      'prefer-const': 'error',
+      eqeqeq: ['error', 'always'],
+      'no-duplicate-imports': 'error',
+      'no-console': 'off',
+    },
+  },
+];

@@ -1,0 +1,31 @@
+format_version: 10
+pipelines:
+  bluecoins-web-e2e:
+    group: fintech-web
+    label_template: "${git[:7]}"
+    materials:
+      git:
+        git: https://github.com/your-org/bluecoins-web-automation.git
+        branch: main
+    stages:
+      - test:
+          clean_working_directory: true
+          jobs:
+            - e2e:
+                resources:
+                  - nodejs
+                environment_variables:
+                  BASE_URL: https://www.bluecoinsapp.com
+                tasks:
+                  - script:
+                      - npm ci
+                      - npx playwright install --with-deps chromium
+                      - npm run lint
+                      - npm run test:ci
+                artifacts:
+                  - build:
+                      source: output/report.xml
+                      destination: test-results
+                  - build:
+                      source: output/*.png
+                      destination: failure-screenshots
