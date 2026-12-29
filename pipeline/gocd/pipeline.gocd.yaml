@@ -17,11 +17,27 @@ pipelines:
               environment_variables:
                 BASE_URL: https://www.bluecoinsapp.com
               tasks:
-                - script: |
-                    npm ci
-                    npx playwright install --with-deps chromium
-                    npm run lint
-                    npm run test:ci
+                - exec:
+                    command: npm
+                    arguments:
+                      - ci
+                - exec:
+                    command: npx
+                    arguments:
+                      - playwright
+                      - install
+                      - "--with-deps"
+                      - chromium
+                - exec:
+                    command: npm
+                    arguments:
+                      - run
+                      - lint
+                - exec:
+                    command: npm
+                    arguments:
+                      - run
+                      - "test:ci"
               artifacts:
                 - test:
                     source: output/report.xml
