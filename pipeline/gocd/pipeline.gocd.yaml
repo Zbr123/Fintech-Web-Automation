@@ -42,6 +42,3 @@ pipelines:
                 - test:
                     source: output/report.xml
                     destination: test-results
-                - build:
-                    source: output/*.png
-                    destination: failure-screenshots
