@@ -5,7 +5,7 @@ pipelines:
     label_template: "${git[:7]}"
     materials:
       git:
-        git: https://github.com/your-org/bluecoins-web-automation.git
+        git: https://github.com/Zbr123/Fintech-Web-Automation.git
         branch: main
     stages:
       - test:
