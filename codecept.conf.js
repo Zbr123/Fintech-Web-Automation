@@ -55,6 +55,12 @@ export const config = {
       outputName: 'report.xml',
       testGroupName: 'Bluecoins_Web',
     },
+    testomatio: {
+      enabled: true,
+      require: '@testomatio/reporter/codecept',
+      html: true,
+      reportDir: 'output/report',
+    },
   },
   noGlobals: true,
 };

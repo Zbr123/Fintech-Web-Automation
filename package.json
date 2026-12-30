@@ -16,6 +16,7 @@
     "lint": "eslint ."
   },
   "devDependencies": {
+    "@testomatio/reporter": "2.31.0",
     "codeceptjs": "4.2.12",
     "cross-env": "^10.1.0",
     "dotenv": "18.0.10",
