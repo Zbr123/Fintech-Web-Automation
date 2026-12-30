@@ -3,9 +3,6 @@ pipelines:
   bluecoins-web-e2e:
     group: fintech-web
     label_template: "${bluecoins[:7]}"
-    timer:
-      spec: "0 0 6 * * ? *"
-      only_on_changes: false
     materials:
       bluecoins:
         git: https://github.com/Zbr123/Fintech-Web-Automation.git
@@ -42,9 +39,6 @@ pipelines:
                       - run
                       - "test:ci"
               artifacts:
-                - test:
-                    source: output/report.xml
-                    destination: test-results
                 - build:
                     source: output/report/testomatio-report.html
                     destination: html-report
